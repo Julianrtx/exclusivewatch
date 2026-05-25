@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Luxury Checkout</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+font-family:'Poppins',sans-serif;
+
+background:
+linear-gradient(rgba(0,0,0,.82),rgba(0,0,0,.88)),
+url('https://images.unsplash.com/photo-1523170335258-f5ed11844a49?q=80&w=1600&auto=format&fit=crop');
+
+background-size:cover;
+background-position:center;
+
+min-height:100vh;
+
+padding:40px 20px;
+
+overflow-y:auto;
+
+color:white;
+
+position:relative;
+}
+
+/* EFECTO INTERACTIVO */
+
+.glow{
+
+position:fixed;
+
+width:350px;
+height:350px;
+
+background:
+radial-gradient(circle,
+rgba(244,210,140,.15),
+transparent 70%);
+
+border-radius:50%;
+
+pointer-events:none;
+
+transform:translate(-50%,-50%);
+
+z-index:0;
+
+transition:transform .08s linear;
+}
+
+/* CONTAINER */
+
+.checkout-container{
+
+position:relative;
+z-index:2;
+
+width:1100px;
+max-width:100%;
+
+margin:auto;
+
+display:grid;
+grid-template-columns:1fr 1fr;
+
+background:rgba(255,255,255,.04);
+
+border:1px solid rgba(255,255,255,.08);
+
+backdrop-filter:blur(15px);
+
+border-radius:35px;
+
+overflow:hidden;
+
+box-shadow:0 20px 60px rgba(0,0,0,.5);
+}
+
+/* LEFT */
+
+.left{
+
+padding:50px;
+}
+
+.left h1{
+
+font-size:4rem;
+line-height:1.1;
+margin-bottom:25px;
+}
+
+.left p{
+
+color:#d1d1d1;
+line-height:1.8;
+margin-bottom:35px;
+font-size:1.05rem;
+}
+
+.left img{
+
+width:100%;
+border-radius:25px;
+
+transition:.5s;
+}
+
+.left img:hover{
+
+transform:scale(1.03);
+}
+
+/* RIGHT */
+
+.right{
+
+padding:50px;
+
+background:rgba(255,255,255,.03);
+}
+
+.price{
+
+font-size:3rem;
+font-weight:700;
+
+color:#f4d28c;
+
+margin-bottom:35px;
+}
+
+/* CARD */
+
+.card{
+
+background:
+linear-gradient(135deg,#caa75d,#f4d28c);
+
+border-radius:30px;
+
+padding:35px;
+
+color:black;
+
+margin-bottom:35px;
+
+transition:.5s;
+
+box-shadow:0 15px 40px rgba(0,0,0,.3);
+}
+
+.card:hover{
+
+transform:translateY(-8px) rotateY(6deg);
+}
+
+.card-top{
+
+margin-bottom:35px;
+
+font-weight:600;
+}
+
+.card-number{
+
+font-size:2rem;
+
+letter-spacing:4px;
+
+margin-bottom:35px;
+
+line-height:1.4;
+
+word-break:break-word;
+}
+
+.card-bottom{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+font-weight:500;
+}
+
+/* INPUTS */
+
+.input-group{
+
+margin-bottom:22px;
+}
+
+.input-group label{
+
+display:block;
+
+margin-bottom:10px;
+
+font-size:.95rem;
+
+color:white;
+}
+
+.input-group input{
+
+width:100%;
+
+padding:18px;
+
+border:none;
+
+border-radius:16px;
+
+background:rgba(255,255,255,.08);
+
+color:white;
+
+font-size:1rem;
+
+outline:none;
+
+transition:.3s;
+}
+
+.input-group input:focus{
+
+background:rgba(255,255,255,.12);
+
+box-shadow:0 0 0 2px rgba(244,210,140,.3);
+}
+
+.input-row{
+
+display:flex;
+gap:15px;
+}
+
+/* DROPDOWN */
+
+.dropdown{
+
+margin-top:25px;
+}
+
+.dropdown-btn{
+
+width:100%;
+
+padding:18px;
+
+border:none;
+
+border-radius:18px;
+
+background:
+linear-gradient(135deg,#caa75d,#f4d28c);
+
+font-size:1rem;
+font-weight:600;
+
+cursor:pointer;
+
+transition:.4s;
+}
+
+.dropdown-btn:hover{
+
+transform:translateY(-4px);
+}
+
+.dropdown-content{
+
+display:none;
+
+margin-top:15px;
+
+background:rgba(255,255,255,.05);
+
+border-radius:20px;
+
+padding:25px;
+
+animation:fade .4s ease;
+}
+
+.dropdown-content.active{
+
+display:block;
+}
+
+.payment-methods{
+
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+
+margin-bottom:20px;
+}
+
+.payment-method{
+
+padding:10px 18px;
+
+background:rgba(255,255,255,.08);
+
+border-radius:50px;
+
+font-size:.9rem;
+}
+
+.pay-btn{
+
+width:100%;
+
+padding:18px;
+
+border:none;
+
+border-radius:18px;
+
+background:#f4d28c;
+
+font-weight:700;
+
+font-size:1rem;
+
+cursor:pointer;
+
+transition:.4s;
+}
+
+.pay-btn:hover{
+
+transform:translateY(-5px);
+
+box-shadow:0 10px 25px rgba(244,210,140,.35);
+}
+
+/* POPUP */
+
+.popup{
+
+position:fixed;
+inset:0;
+
+background:rgba(0,0,0,.8);
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+opacity:0;
+pointer-events:none;
+
+transition:.5s;
+
+z-index:999;
+}
+
+.popup.active{
+
+opacity:1;
+pointer-events:auto;
+}
+
+.popup-content{
+
+background:#111;
+
+padding:50px;
+
+border-radius:30px;
+
+text-align:center;
+
+max-width:420px;
+width:90%;
+
+animation:fade .5s ease;
+}
+
+.popup-content h2{
+
+font-size:2rem;
+
+margin-bottom:15px;
+
+color:#f4d28c;
+}
+
+.popup-content p{
+
+color:#d0d0d0;
+
+line-height:1.7;
+
+margin-bottom:25px;
+}
+
+.popup-content button{
+
+padding:16px 30px;
+
+border:none;
+
+border-radius:16px;
+
+background:#f4d28c;
+
+font-weight:600;
+
+cursor:pointer;
+}
+
+/* ANIMATIONS */
+
+@keyframes fade{
+
+from{
+opacity:0;
+transform:translateY(20px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+/* RESPONSIVE */
+
+@media(max-width:950px){
+
+.checkout-container{
+
+grid-template-columns:1fr;
+}
+
+.left{
+
+display:none;
+}
+
+}
+
+@media(max-width:600px){
+
+.right{
+
+padding:30px 22px;
+}
+
+.price{
+
+font-size:2.2rem;
+}
+
+.card-number{
+
+font-size:1.5rem;
+}
+
+.input-row{
+
+flex-direction:column;
+}
+
+.left h1{
+
+font-size:2.8rem;
+}
+
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="glow"></div>
+
+<div class="checkout-container">
+
+<!-- LEFT -->
+
+<div class="left">
+
+<h1>
+Luxury<br>
+Checkout
+</h1>
+
+<p>
+Completa tu compra y forma parte de la experiencia exclusiva de alta relojería moderna.
+</p>
+
+<img
+src="https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?q=80&w=1200&auto=format&fit=crop"
+>
+
+</div>
+
+<!-- RIGHT -->
+
+<div class="right">
+
+<div class="price">
+$4,500 USD
+</div>
+
+<div class="card">
+
+<div class="card-top">
+EXCLUSIVE TIME
+</div>
+
+<div class="card-number">
+4589 4589 4589 4589
+</div>
+
+<div class="card-bottom">
+
+<span>JULIAN TORRES</span>
+
+<span>12/30</span>
+
+</div>
+
+</div>
+
+<div class="input-group">
+
+<label>Nombre</label>
+
+<input type="text" placeholder="Tu nombre">
+
+</div>
+
+<div class="input-group">
+
+<label>Número de tarjeta</label>
+
+<input type="text" placeholder="1234 5678 9012 3456">
+
+</div>
+
+<div class="input-row">
+
+<div class="input-group">
+
+<label>CVV</label>
+
+<input type="text" placeholder="123">
+
+</div>
+
+<div class="input-group">
+
+<label>Expiración</label>
+
+<input type="text" placeholder="12/30">
+
+</div>
+
+</div>
+
+<!-- MENU -->
+
+<div class="dropdown">
+
+<button class="dropdown-btn" onclick="toggleDropdown()">
+
+Métodos de Pago
+
+</button>
+
+<div class="dropdown-content" id="dropdown">
+
+<div class="payment-methods">
+
+<div class="payment-method">Visa</div>
+
+<div class="payment-method">Mastercard</div>
+
+<div class="payment-method">Amex</div>
+
+<div class="payment-method">PayPal</div>
+
+</div>
+
+<button class="pay-btn" onclick="payNow()">
+
+Pagar Ahora
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- POPUP -->
+
+<div class="popup" id="popup">
+
+<div class="popup-content">
+
+<h2>
+Payment Successful
+</h2>
+
+<p>
+Tu compra ha sido simulada correctamente.
+Gracias por elegir Exclusive Timepieces.
+</p>
+
+<button onclick="closePopup()">
+
+Continuar
+
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* GLOW INTERACTIVO */
+
+const glow=document.querySelector('.glow');
+
+document.addEventListener('mousemove',(e)=>{
+
+glow.style.left=e.clientX+'px';
+glow.style.top=e.clientY+'px';
+
+});
+
+/* DROPDOWN */
+
+function toggleDropdown(){
+
+document.getElementById('dropdown')
+.classList.toggle('active');
+
+}
+
+/* PAYMENT */
+
+function payNow(){
+
+document.getElementById('popup')
+.classList.add('active');
+
+}
+
+/* CLOSE */
+
+function closePopup(){
+
+window.location.href='index.html';
+
+}
+
+</script>
+
+</body>
+</html>
